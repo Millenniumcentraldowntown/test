@@ -110,15 +110,6 @@
     .round-btn:focus-visible{outline:3px solid rgba(39,34,93,.20);outline-offset:2px;background:#1e1a49;color:#e6b04a}
     .round-btn:active{transform:scale(.96);background:#17143b;color:#e6b04a}
 
-    .round-btn .translation-icon{
-      display:block;
-      width:29px;
-      height:29px;
-      object-fit:contain;
-    
-      filter: brightness(0) saturate(100%) invert(75%) sepia(48%) saturate(552%) hue-rotate(2deg) brightness(95%) contrast(91%);
-    }
-
     .round-btn .whatsapp-icon{width:25px;height:25px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;}
 
     .round-btn .phone-icon{
@@ -352,12 +343,6 @@
     .close-btn:focus-visible{
        outline:none;
        box-shadow:none;
-    }
-
-    .language-list{
-      display:grid;
-      gap:8px;
-      padding:14px;
     }
 
     .detail-image{
@@ -612,7 +597,7 @@
   <div class="sheet">
     <div class="sheet-handle"></div>
     <div class="sheet-head">
-      <h2 data-ui="offerDetails">Offer Details</h2>
+      <h2>Offer Details</h2>
       <button class="close-btn" data-close="detailOverlay" aria-label="Close">×</button>
     </div>
     <div id="detailBody"></div>
@@ -621,29 +606,11 @@
 
 
 <script>
-  const UI = {
-    en:{
-      chooseLanguage:"Choose Language",
-      offerDetails:"Offer Details",
-      noResults:"No Promotions Found.",
-      custom:"Customize"
-    },
-    ar:{
-      chooseLanguage:"اختر اللغة",
-      offerDetails:"تفاصيل العرض",
-      noResults:"لم يتم العثور على أصناف.",
-      custom:"تخصيص"
-    },};
-
-  // Promotion validity, timings and locations are stored per promotion below.
-  const OFFER_DETAIL_LABELS = {
-    en: { validityLabel: "Validity", timeLabel: "Timings" },
-    ar: { validityLabel: "الصلاحية", timeLabel: "المواعيد" }
-  };
+  const UI = { en: { offerDetails: "Offer Details", noResults: "No Promotions Found.", custom: "Customize" } };
 
   const CAT = {
-    "alcoholic-promotion":{en:"Category 1", ar:"Category 1"},
-    "non-alcoholic-promotions":{en:"Category 2", ar:"Category 2"}
+    "alcoholic-promotion": { en: "Category 1" },
+    "non-alcoholic-promotions": { en: "Category 2" }
   };
 
   /*
@@ -660,16 +627,11 @@
     "id": "offer-1",
     "image": "offer 1.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
-      "ar": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" }
+      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" }
     },
     "cat": "alcoholic-promotion",
     "price": "169.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },},
@@ -677,16 +639,11 @@
     "id": "offer-2",
     "image": "offer 2.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
-      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "10:00 صباحًا – 8:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+      "en": { "validity": "1st – 30th November 2026", "time": "10:00 AM – 8:00 PM | Daily", "location": "The Infinite Pool | Level M3" }
     },
     "cat": "alcoholic-promotion",
     "price": "199.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },},
@@ -694,16 +651,11 @@
     "id": "offer-3",
     "image": "offer 3.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "12:00 PM – 7:00 PM | Daily", "location": "The Infinite Pool | Level M3" },
-      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:00 ظهرًا – 7:00 مساءً | يوميًا", "location": "ذا إنفينيت بول | الطابق M3" }
+      "en": { "validity": "1st – 30th November 2026", "time": "12:00 PM – 7:00 PM | Daily", "location": "The Infinite Pool | Level M3" }
     },
     "cat": "alcoholic-promotion",
     "price": "119.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },},
@@ -711,16 +663,11 @@
     "id": "offer-4",
     "image": "offer 4.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 4:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
-      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:30 ظهرًا – 4:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 4:30 PM | Daily", "location": "Lemon Pepper | Level M1" }
     },
     "cat": "non-alcoholic-promotions",
     "price": "50.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },},
@@ -728,16 +675,11 @@
     "id": "offer-5",
     "image": "offer 5.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "6:30 PM – 10:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
-      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "6:30 مساءً – 10:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+      "en": { "validity": "1st – 30th November 2026", "time": "6:30 PM – 10:30 PM | Daily", "location": "Lemon Pepper | Level M1" }
     },
     "cat": "non-alcoholic-promotions",
     "price": "69.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },},
@@ -745,16 +687,11 @@
     "id": "offer-6",
     "image": "offer 6.jpg",
     "details": {
-      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 3:30 PM | Daily", "location": "Lemon Pepper | Level M1" },
-      "ar": { "validity": "1 – 30 نوفمبر 2026", "time": "12:30 ظهرًا – 3:30 مساءً | يوميًا", "location": "ليمون بيبر | الطابق M1" }
+      "en": { "validity": "1st – 30th November 2026", "time": "12:30 PM – 3:30 PM | Daily", "location": "Lemon Pepper | Level M1" }
     },
     "cat": "non-alcoholic-promotions",
     "price": "99.00",
     "en": {
-      "name": "Lorem ipsum",
-      "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-    },
-    "ar": {
       "name": "Lorem ipsum",
       "desc": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
     },}
@@ -762,8 +699,9 @@
 
   const categoryOrder = ["alcoholic-promotion", "non-alcoholic-promotions"];
 
-  let currentLang = localStorage.getItem("kow-promotions-lang") || "en";
-  if(!["en","ar"].includes(currentLang)) currentLang = "en";
+  const currentLang = "en";
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
 
   const promotionsContent = document.getElementById("promotionsContent");
   const noResults = document.getElementById("noResults");
@@ -835,7 +773,7 @@
 
       return `
         <section class="promotions-section" id="section-${cat}" data-section-cat="${cat}">
-          <h2 class="section-title">${esc(CAT[cat][currentLang])}</h2>
+          <h2 class="section-title">${esc(CAT[cat].en)}</h2>
           <div class="product-grid">
             ${items.map(productCard).join("")}
           </div>
@@ -862,7 +800,7 @@
   }
 
   function productCard(item){
-    const t = item[currentLang];
+    const t = item.en;
     return `
       <article class="product-card" data-id="${item.id}" tabindex="0" role="button">
         <div class="product-image">
@@ -875,9 +813,9 @@
 
         <div class="product-body">
           <h3 class="product-name">${esc(t.name)}</h3>
-          <p class="dietary">${item.dietary ? esc(typeof item.dietary === "object" ? (item.dietary[currentLang] || "") : item.dietary) : ""}</p>
+          <p class="dietary">${item.dietary ? esc(typeof item.dietary === "object" ? (item.dietary.en || "") : item.dietary) : ""}</p>
           ${t.desc ? `<p class="product-desc">${esc(t.desc)}</p>` : `<p class="product-desc">&nbsp;</p>`}
-          ${item.badge ? `<span class="custom-badge">${esc(UI[currentLang].custom)}</span>` : ""}
+          ${item.badge ? `<span class="custom-badge">${esc(UI.en.custom)}</span>` : ""}
           <div class="price-row">
             <span class="price">${money(item.price)}</span>
             ${item.oldPrice ? `<span class="old-price">${money(item.oldPrice)}</span>` : ""}
@@ -891,9 +829,9 @@
     const item = PROMOTIONS.find(x=>x.id===id);
     if(!item) return;
 
-    const t = item[currentLang];
-    const detailLabels = OFFER_DETAIL_LABELS[currentLang];
-    const details = item.details[currentLang];
+    const t = item.en;
+    const detailLabels = OFFER_DETAIL_LABELS.en;
+    const details = item.details.en;
 
     const modifiers = item.modifiers
       ? item.modifiers[currentLang].map(m=>`
@@ -930,28 +868,6 @@
     openOverlay("detailOverlay");
   }
 
-  function setLanguage(lang){
-    currentLang = lang;
-    localStorage.setItem("kow-promotions-lang",lang);
-
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
-
-    document.querySelectorAll("[data-ui]").forEach(el=>{
-      const key = el.dataset.ui;
-      if(UI[lang][key]) el.textContent = UI[lang][key];
-    });
-    noResults.textContent = UI[lang].noResults;
-
-    document.querySelectorAll(".language-option").forEach(btn=>{
-      const active = btn.dataset.lang===lang;
-      btn.classList.toggle("active",active);
-      btn.querySelector(".check").textContent = active ? "✓" : "";
-    });
-
-    renderPromotions();
-    closeOverlay("languageOverlay");
-  }
 
   // Lock the page behind an open popup while keeping the popup itself scrollable.
   let lockedScrollY = 0;
@@ -1059,7 +975,7 @@ document.querySelectorAll("[data-close]").forEach(btn=>{
     document.documentElement.style.setProperty("--sticky-stack-height", height + "px");
   }
 
-  // Keep the reserved space exactly equal to the fixed language header.
+  // Keep the reserved space exactly equal to the fixed header.
   syncStickyStackHeight();
   window.addEventListener("resize", syncStickyStackHeight);
 
@@ -1070,7 +986,7 @@ document.querySelectorAll("[data-close]").forEach(btn=>{
   }
 
   loadAssetImage(document.getElementById("heroImage"), "hero.jpg");
-  setLanguage(currentLang);
+  renderPromotions();
   requestAnimationFrame(syncStickyStackHeight);
 </script>
 </body>
